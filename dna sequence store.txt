@@ -1,0 +1,34 @@
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char dna[100];
+    int i, g = 0, c = 0, length;
+    float gc_content;
+
+    printf("Enter DNA sequence: ");
+    scanf("%s", dna);
+
+    length = strlen(dna);
+
+    for(i = 0; i < length; i++)
+    {
+        if(dna[i] == 'G' || dna[i] == 'g')
+        {
+            g++;
+        }
+        else if(dna[i] == 'C' || dna[i] == 'c')
+        {
+            c++;
+        }
+    }
+
+    gc_content = ((g + c) * 100.0) / length;
+
+    printf("Frequency of G = %d\n", g);
+    printf("Frequency of C = %d\n", c);
+    printf("GC Content = %.2f%%", gc_content);
+
+    return 0;
+}
